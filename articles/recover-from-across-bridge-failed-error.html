@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Recover from an Across Bridge Transaction Failed Error — Onchain Wire</title>
+<meta name="description" content="A red &quot;transaction failed&quot; message is scary, especially when real money is involved. The good news: on an intent-based bridge like Across, most failures happen before any…">
+<link rel="canonical" href="https://ailasukup997.github.io/articles/recover-from-across-bridge-failed-error.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Onchain Wire">
+<meta property="og:title" content="How to Recover from an Across Bridge Transaction Failed Error — Onchain Wire">
+<meta property="og:description" content="A red &quot;transaction failed&quot; message is scary, especially when real money is involved. The good news: on an intent-based bridge like Across, most failures happen before any…">
+<meta property="og:url" content="https://ailasukup997.github.io/articles/recover-from-across-bridge-failed-error.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23f59e0b'/%3E%3Ctext%20x='16'%20y='21'%20font-size='13'%20font-family='Arial'%20font-weight='700'%20text-anchor='middle'%20fill='%23061018'%3EOW%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Onchain Wire" href="../feed.xml">
+<style>:root{--accent:#f59e0b;--accent2:#f97316}</style>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="ticker"><div class="wrap">
+<span class="ticker-label">Bridge desk</span>
+<span>Across Bridge</span><span class="ticker-sep">·</span><span>Stargate</span><span class="ticker-sep">·</span><span>Relay</span><span class="ticker-sep">·</span><span>Arbitrum</span><span class="ticker-sep">·</span><span>Base</span><span class="ticker-sep">·</span><span>USDC</span>
+<span class="ticker-right">Troubleshooting</span>
+</div></div>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="../index.html"><span class="logo">OW</span><span class="brand-text"><strong>Onchain Wire</strong><small>Troubleshooting desk for stuck and failed transfers</small></span></a>
+<nav class="nav"><a href="../index.html">Home</a><a href="../archive.html">Archive</a><a href="../about.html">About</a><a class="nav-cta" href="#network">Network</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a> / <a href="../archive.html">Archive</a> / <span>How to Recover from an Across Bridge Transaction Failed Error</span></nav>
+<article class="post">
+<header class="post-head"><span class="chip">Troubleshooting</span><h1>How to Recover from an Across Bridge Transaction Failed Error</h1>
+<div class="meta">By Onchain Wire Desk <span class="dot">·</span> Dec 27, 2026 <span class="dot">·</span> 3 min read</div></header>
+<div class="post-body"><h1>How to Recover from an Across Bridge Transaction Failed Error</h1>
+<p>A red "transaction failed" message is scary, especially when real money is involved. The good news: on an intent-based bridge like Across, most failures happen before any funds move, and each type has a clear fix. Here is a step-by-step recovery guide for transactions made through <a href="https://acrossbridge.io/?utm_source=github_pages&amp;utm_medium=article">Across Bridge</a>.</p>
+<h2>Step 1. Find out what actually failed</h2>
+<p>Open your wallet and copy the transaction hash. Paste it into the source chain's block explorer.</p>
+<p>There are three possible states:</p>
+<ol>
+<li><strong>Rejected before broadcast</strong> — the wallet or the user cancelled the transaction. Nothing happened, no gas was spent.</li>
+<li><strong>Reverted</strong> — the transaction was mined but failed. Gas was spent, but the deposit did not go through.</li>
+<li><strong>Succeeded</strong> — the deposit is on-chain. If something looks wrong after this point, it is a different problem (pending fill or wrong token).</li>
+</ol>
+<p>Most "failed bridge" reports are case 2: a reverted deposit.</p>
+<h2>Step 2. Match the error to a cause</h2>
+<p><strong>"Insufficient allowance"</strong> — the SpokePool was not approved for the token amount. Fix: approve the token first (a separate transaction), wait for confirmation, then retry.</p>
+<p><strong>"Slippage exceeded"</strong> — the output would have been below the minimum received. Fix: request a fresh quote and retry. Raise the slippage tolerance only if you accept a lower floor.</p>
+<p><strong>"Expired quote" / stale deadline</strong> — the quote got too old before the transaction was mined. Fix: refresh the quote and sign promptly.</p>
+<p><strong>"Out of gas" / insufficient funds for gas</strong> — the wallet did not have enough native token for the transaction. Fix: add gas token on the source chain and retry with a fresh quote.</p>
+<p><strong>Transaction dropped or replaced</strong> — the wallet replaced it with a different nonce or it was dropped from the mempool. Fix: check the wallet's activity, speed up or cancel if needed, then resend.</p>
+<h2>Step 3. What you can recover</h2>
+<ul>
+<li><strong>Reverted deposit:</strong> the deposit amount stays in your wallet. Only gas is lost. No refund is needed, because no funds moved.</li>
+<li><strong>Rejected transaction:</strong> nothing lost.</li>
+<li><strong>Deposit succeeded but no fill:</strong> this is not a failure. The fill may be pending or the transfer may need a refund after the fill deadline. Check the status with the deposit hash.</li>
+</ul>
+<h2>Step 4. Do not resend blindly</h2>
+<p>Before sending another transfer:</p>
+<ul>
+<li>Confirm the first deposit did not already succeed.</li>
+<li>Confirm there is no pending fill for it.</li>
+<li>Check that the destination token contract and recipient are correct.</li>
+</ul>
+<p>Two successful deposits mean two transfers and two sets of fees.</p>
+<h2>Step 5. If the funds left but have not arrived</h2>
+<p>If the source transaction succeeded and a relayer has not filled it yet:</p>
+<ol>
+<li>Look up the status at <a href="https://acrossbridge.io/?utm_source=github_pages&amp;utm_medium=article">acrossbridge.io</a> by deposit hash.</li>
+<li>Check the destination chain for the fill transaction.</li>
+<li>If the fill is done but the balance is missing, verify the token contract (USDC vs USDC.e) and the recipient address.</li>
+<li>If the deposit is unfilled after its fill deadline, a refund becomes available on the source chain.</li>
+</ol>
+<h2>Prevention checklist</h2>
+<ul>
+<li>Keep extra gas on the source chain for approvals and deposits.</li>
+<li>Refresh the quote right before signing.</li>
+<li>Use the right token contract on the destination.</li>
+<li>Test with a small amount on a new route.</li>
+</ul>
+<h2>Bottom line</h2>
+<p>A failed Across transfer is almost always a reverted transaction: the funds stay in your wallet and only gas is lost. Read the revert reason in the explorer, fix the cause, refresh the quote and retry once. If the source deposit actually succeeded, track the fill hash and wait for the refund path if needed.</p></div>
+<div class="author-box"><strong>Onchain Wire Desk</strong>Onchain Wire is a troubleshooting desk: what to do when a bridge transaction fails, stalls or shows the wrong token, and how to confirm that funds arrived.</div>
+<section class="related"><h2>Related reading</h2><div class="cards">
+<article class="card"><span class="src">Onchain Wire</span><span class="chip">Troubleshooting</span><h3><a href="https://ailasukup997.github.io/articles/across-bridge-stuck-transaction.html">Across Bridge Stuck Transaction: What to Check</a></h3><p>You sent a transfer, the wallet shows a hash, and nothing is arriving. Is it stuck? Is it lost? Do you need to resend? The answer depends on where in the pipeline the…</p><div class="meta">Jan 10, 2027 <span class="dot">·</span> 3 min read</div></article>
+<article class="card"><span class="src">Web3 Chain News</span><span class="chip">Guides</span><h3><a href="https://steffaniearanjoodu58.github.io/articles/how-to-bridge-tokens-and-confirm-arrival.html">How to Bridge Tokens with Across Bridge and Confirm Arrival</a></h3><p>Bridging ETH is simple: one deposit transaction and no approval. Bridging an ERC-20 token like USDC or USDT adds an approval step and a few extra things to check. This guide…</p><div class="meta">Dec 30, 2026 <span class="dot">·</span> 3 min read</div></article>
+<article class="card"><span class="src">TokenRoute</span><span class="chip">Product</span><h3><a href="https://tokenroute.pages.dev/articles/across-bridge-quote-changed.html">Across Bridge Quote Changed: Why and What to Do</a></h3><p>You saw a quote of 999 USDC, went to check something, came back, pressed confirm — and now it says 997.80 or the transaction fails with a slippage error. Nothing is broken…</p><div class="meta">Dec 27, 2026 <span class="dot">·</span> 3 min read</div></article>
+</div></section>
+<p class="network-note">This desk is part of the <a href="#network">Crypto Bridge Desk network</a> — eight independent blogs covering bridges, routes and fees.</p>
+</article>
+</main>
+<footer class="site-footer" id="network"><div class="wrap">
+<div class="foot-grid">
+<div><div class="foot-brand"><span class="logo">OW</span><strong>Onchain Wire</strong></div>
+<p style="margin:0;max-width:38ch">Onchain Wire is a troubleshooting desk: what to do when a bridge transaction fails, stalls or shows the wrong token, and how to confirm that funds arrived.</p></div>
+<div><h4>The Crypto Bridge Desk network</h4><ul><li><a href="https://mackesygenna830.github.io/index.html">Bridge Briefing</a> <span style="opacity:.55">— Security &amp; Comparisons</span></li>
+<li><a href="https://steffaniearanjoodu58.github.io/index.html">Web3 Chain News</a> <span style="opacity:.55">— Guides &amp; News</span></li>
+<li><a href="https://rocchiwesley809.github.io/index.html">CryptoRoute</a> <span style="opacity:.55">— Routes &amp; Chains</span></li>
+<li><a href="https://bridgepulse.pages.dev/index.html">Bridge Pulse</a> <span style="opacity:.55">— Basics</span></li>
+<li><a href="https://ledgerlane.pages.dev/index.html">Ledger Lane</a> <span style="opacity:.55">— Fees &amp; Business</span></li>
+<li><a href="https://tokenroute.pages.dev/index.html">TokenRoute</a> <span style="opacity:.55">— Developers &amp; Product</span></li>
+<li><a href="https://blockbriefing.pages.dev/index.html">Block Briefing</a> <span style="opacity:.55">— Comparisons &amp; Timing</span></li></ul></div>
+<div><h4>From sister desks</h4><ul><li><a href="https://rocchiwesley809.github.io/articles/across-bridge-supported-chains.html">Across Bridge Supported Chains in 2026</a></li>
+<li><a href="https://tokenroute.pages.dev/articles/across-bridge-api-vs-sdk-vs-widget.html">Across Bridge API vs SDK vs Widget: Which Integration Fits</a></li>
+<li><a href="https://blockbriefing.pages.dev/articles/how-long-does-across-bridge-take.html">How Long Does an Across Bridge Transfer Take?</a></li>
+<li><a href="https://ledgerlane.pages.dev/articles/across-bridge-fees-explained.html">Across Bridge Fees Explained: What You Actually Pay</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 Onchain Wire · Independent crypto news &amp; guides · Not financial advice.</span>
+<span><a href="../sitemap.xml">Sitemap</a> · <a href="../feed.xml">RSS</a> · <a href="../about.html">About</a></span></div>
+</div></footer>
+</body></html>
