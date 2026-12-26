@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Across Bridge Stuck Transaction: What to Check — Onchain Wire</title>
+<meta name="description" content="You sent a transfer, the wallet shows a hash, and nothing is arriving. Is it stuck? Is it lost? Do you need to resend? The answer depends on where in the pipeline the…">
+<link rel="canonical" href="https://ailasukup997.github.io/articles/across-bridge-stuck-transaction.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Onchain Wire">
+<meta property="og:title" content="Across Bridge Stuck Transaction: What to Check — Onchain Wire">
+<meta property="og:description" content="You sent a transfer, the wallet shows a hash, and nothing is arriving. Is it stuck? Is it lost? Do you need to resend? The answer depends on where in the pipeline the…">
+<meta property="og:url" content="https://ailasukup997.github.io/articles/across-bridge-stuck-transaction.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23f59e0b'/%3E%3Ctext%20x='16'%20y='21'%20font-size='13'%20font-family='Arial'%20font-weight='700'%20text-anchor='middle'%20fill='%23061018'%3EOW%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Onchain Wire" href="../feed.xml">
+<style>:root{--accent:#f59e0b;--accent2:#f97316}</style>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="ticker"><div class="wrap">
+<span class="ticker-label">Bridge desk</span>
+<span>Across Bridge</span><span class="ticker-sep">·</span><span>Stargate</span><span class="ticker-sep">·</span><span>Relay</span><span class="ticker-sep">·</span><span>Arbitrum</span><span class="ticker-sep">·</span><span>Base</span><span class="ticker-sep">·</span><span>USDC</span>
+<span class="ticker-right">Troubleshooting</span>
+</div></div>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="../index.html"><span class="logo">OW</span><span class="brand-text"><strong>Onchain Wire</strong><small>Troubleshooting desk for stuck and failed transfers</small></span></a>
+<nav class="nav"><a href="../index.html">Home</a><a href="../archive.html">Archive</a><a href="../about.html">About</a><a class="nav-cta" href="#network">Network</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a> / <a href="../archive.html">Archive</a> / <span>Across Bridge Stuck Transaction: What to Check</span></nav>
+<article class="post">
+<header class="post-head"><span class="chip">Troubleshooting</span><h1>Across Bridge Stuck Transaction: What to Check</h1>
+<div class="meta">By Onchain Wire Desk <span class="dot">·</span> Jan 10, 2027 <span class="dot">·</span> 3 min read</div></header>
+<div class="post-body"><h1>Across Bridge Stuck Transaction: What to Check</h1>
+<p>You sent a transfer, the wallet shows a hash, and nothing is arriving. Is it stuck? Is it lost? Do you need to resend? The answer depends on where in the pipeline the transfer is sitting. Here is a diagnostic checklist for an <a href="https://acrossbridge.io/?utm_source=github_pages&amp;utm_medium=article">Across Bridge stuck transaction</a>.</p>
+<h2>First: define "stuck"</h2>
+<p>On an Across transfer there are three main stages:</p>
+<ol>
+<li><strong>Source transaction not mined yet.</strong> It is in the mempool or waiting for a nonce. Nothing has been locked yet.</li>
+<li><strong>Source transaction mined, fill pending.</strong> Funds are locked in the SpokePool; waiting for a relayer to deliver on the destination.</li>
+<li><strong>Source mined and destination filled.</strong> The transfer is actually complete; the issue is display or token import.</li>
+</ol>
+<p>Each stage has different fixes.</p>
+<h2>Stage 1: Source transaction is pending</h2>
+<p>If the transaction is not yet in a block:</p>
+<ul>
+<li>Check the nonce. If a previous transaction from the same wallet is stuck, the new one waits behind it.</li>
+<li>Check the gas price. On Ethereum mainnet a low gas price can leave the transaction pending for a long time.</li>
+<li>In your wallet, use "speed up" to resend with the same nonce and a higher gas price, or "cancel" and start over with a fresh quote.</li>
+<li>Do not send another bridge transaction until the pending one is resolved.</li>
+</ul>
+<h2>Stage 2: Deposit succeeded, no fill yet</h2>
+<p>Open the source explorer and confirm the transaction status is "Success". Then look up the deposit hash in the transfer status — on <a href="https://acrossbridge.io/?utm_source=github_pages&amp;utm_medium=article">Across Bridge</a> the status shows whether the fill has happened and the destination hash if it has.</p>
+<p>If the fill is still pending:</p>
+<ul>
+<li><strong>Wait a few minutes.</strong> Most fills happen in seconds after the source confirmation, but destination congestion or a CCTP route can add time.</li>
+<li><strong>Check destination liquidity.</strong> Very large amounts may wait longer for a relayer with enough capital.</li>
+<li><strong>Check the route.</strong> Some routes, especially to Solana via CCTP, take minutes rather than seconds.</li>
+<li><strong>Do not resend yet.</strong> A pending fill is not a failed transfer.</li>
+</ul>
+<p>If the fill deadline passes without a fill, the deposit can be refunded on the source chain. Keep the deposit hash, keep some gas on the source chain and follow the refund status.</p>
+<h2>Stage 3: Filled but not visible</h2>
+<p>If the status shows a destination fill hash, the transfer succeeded. Then:</p>
+<ul>
+<li>Switch your wallet to the destination chain.</li>
+<li>Import the exact token contract from the quote (bridged tokens like USDC.e often do not appear automatically).</li>
+<li>Check the recipient address: was it your address or another one?</li>
+<li>Check the amount against the quote.</li>
+</ul>
+<h2>Special case: Solana</h2>
+<p>Solana transfers through CCTP are slower and use a different address format. If you sent to a Solana destination, confirm that the recipient is a valid base58 address and that the destination token is native USDC. A destination signature (not an EVM hash) will show the mint.</p>
+<h2>When to contact support</h2>
+<p>Contact support if:</p>
+<ul>
+<li>the source transaction succeeded and the status shows no fill after the fill deadline;</li>
+<li>the status shows a fill, but the destination explorer has no such transaction;</li>
+<li>you received the wrong token contract and need to understand the next step.</li>
+</ul>
+<p>Send the source hash, the destination chain, the token addresses and a screenshot of the status. Never share a seed phrase, even with "support".</p>
+<h2>Summary</h2>
+<p>Most "stuck" transfers are not stuck at all — they are in stage 2, and the fill simply needs a few minutes. Check the source transaction, check the status, check the destination token. Resend only when you are sure the first deposit never happened.</p></div>
+<div class="author-box"><strong>Onchain Wire Desk</strong>Onchain Wire is a troubleshooting desk: what to do when a bridge transaction fails, stalls or shows the wrong token, and how to confirm that funds arrived.</div>
+<section class="related"><h2>Related reading</h2><div class="cards">
+<article class="card"><span class="src">Onchain Wire</span><span class="chip">Troubleshooting</span><h3><a href="https://ailasukup997.github.io/articles/recover-from-across-bridge-failed-error.html">How to Recover from an Across Bridge Transaction Failed Error</a></h3><p>A red &quot;transaction failed&quot; message is scary, especially when real money is involved. The good news: on an intent-based bridge like Across, most failures happen before any…</p><div class="meta">Dec 27, 2026 <span class="dot">·</span> 3 min read</div></article>
+<article class="card"><span class="src">Block Briefing</span><span class="chip">Analysis</span><h3><a href="https://blockbriefing.pages.dev/articles/how-long-does-across-bridge-take.html">How Long Does an Across Bridge Transfer Take?</a></h3><p>The headline is &quot;about two seconds&quot;. Reality is a bit more nuanced: the total time depends on the source chain, the route and the destination. This guide breaks down where…</p><div class="meta">Jan 6, 2027 <span class="dot">·</span> 3 min read</div></article>
+<article class="card"><span class="src">TokenRoute</span><span class="chip">Product</span><h3><a href="https://tokenroute.pages.dev/articles/across-bridge-quote-changed.html">Across Bridge Quote Changed: Why and What to Do</a></h3><p>You saw a quote of 999 USDC, went to check something, came back, pressed confirm — and now it says 997.80 or the transaction fails with a slippage error. Nothing is broken…</p><div class="meta">Dec 27, 2026 <span class="dot">·</span> 3 min read</div></article>
+</div></section>
+<p class="network-note">This desk is part of the <a href="#network">Crypto Bridge Desk network</a> — eight independent blogs covering bridges, routes and fees.</p>
+</article>
+</main>
+<footer class="site-footer" id="network"><div class="wrap">
+<div class="foot-grid">
+<div><div class="foot-brand"><span class="logo">OW</span><strong>Onchain Wire</strong></div>
+<p style="margin:0;max-width:38ch">Onchain Wire is a troubleshooting desk: what to do when a bridge transaction fails, stalls or shows the wrong token, and how to confirm that funds arrived.</p></div>
+<div><h4>The Crypto Bridge Desk network</h4><ul><li><a href="https://mackesygenna830.github.io/index.html">Bridge Briefing</a> <span style="opacity:.55">— Security &amp; Comparisons</span></li>
+<li><a href="https://steffaniearanjoodu58.github.io/index.html">Web3 Chain News</a> <span style="opacity:.55">— Guides &amp; News</span></li>
+<li><a href="https://rocchiwesley809.github.io/index.html">CryptoRoute</a> <span style="opacity:.55">— Routes &amp; Chains</span></li>
+<li><a href="https://bridgepulse.pages.dev/index.html">Bridge Pulse</a> <span style="opacity:.55">— Basics</span></li>
+<li><a href="https://ledgerlane.pages.dev/index.html">Ledger Lane</a> <span style="opacity:.55">— Fees &amp; Business</span></li>
+<li><a href="https://tokenroute.pages.dev/index.html">TokenRoute</a> <span style="opacity:.55">— Developers &amp; Product</span></li>
+<li><a href="https://blockbriefing.pages.dev/index.html">Block Briefing</a> <span style="opacity:.55">— Comparisons &amp; Timing</span></li></ul></div>
+<div><h4>From sister desks</h4><ul><li><a href="https://rocchiwesley809.github.io/articles/across-bridge-supported-chains.html">Across Bridge Supported Chains in 2026</a></li>
+<li><a href="https://tokenroute.pages.dev/articles/across-bridge-api-vs-sdk-vs-widget.html">Across Bridge API vs SDK vs Widget: Which Integration Fits</a></li>
+<li><a href="https://blockbriefing.pages.dev/articles/how-long-does-across-bridge-take.html">How Long Does an Across Bridge Transfer Take?</a></li>
+<li><a href="https://ledgerlane.pages.dev/articles/across-bridge-fees-explained.html">Across Bridge Fees Explained: What You Actually Pay</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 Onchain Wire · Independent crypto news &amp; guides · Not financial advice.</span>
+<span><a href="../sitemap.xml">Sitemap</a> · <a href="../feed.xml">RSS</a> · <a href="../about.html">About</a></span></div>
+</div></footer>
+</body></html>
