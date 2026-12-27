@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token — Onchain Wire</title>
 <meta name="description" content="The bridge says delivered. The address matches. The wallet token list shows nothing, or a balance of zero. In most cases the tokens are on-chain and the wallet simply has not…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://ailasukup997.github.io/articles/ow-tokens-arrived-wallet-zero.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Onchain Wire">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token — Onchain Wire">
 <meta property="og:description" content="The bridge says delivered. The address matches. The wallet token list shows nothing, or a balance of zero. In most cases the tokens are on-chain and the wallet simply has not…">
 <meta property="og:url" content="https://ailasukup997.github.io/articles/ow-tokens-arrived-wallet-zero.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token — Onchain Wire">
+<meta name="twitter:description" content="The bridge says delivered. The address matches. The wallet token list shows nothing, or a balance of zero. In most cases the tokens are on-chain and the wallet simply has not…">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='3'%20fill='%230b0f0c'%20stroke='%234ade80'%20stroke-width='1.5'/%3E%3Ctext%20x='16'%20y='21'%20font-size='11'%20font-family='Consolas,monospace'%20font-weight='700'%20text-anchor='middle'%20fill='%234ade80'%3EOW%3C/text%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="Onchain Wire" href="../feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-11-23T15:30:00+00:00">
+<meta property="article:section" content="Troubleshooting">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://ailasukup997.github.io/articles/ow-tokens-arrived-wallet-zero.html#article", "headline": "Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token", "description": "The bridge says delivered. The address matches. The wallet token list shows nothing, or a balance of zero. In most cases the tokens are on-chain and the wallet simply has not…", "datePublished": "2026-11-23T15:30:00+00:00", "dateModified": "2026-11-23T15:30:00+00:00", "inLanguage": "en", "articleSection": "Troubleshooting", "url": "https://ailasukup997.github.io/articles/ow-tokens-arrived-wallet-zero.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ailasukup997.github.io/articles/ow-tokens-arrived-wallet-zero.html"}, "author": {"@type": "Organization", "name": "Onchain Wire Support Desk"}, "publisher": {"@type": "Organization", "name": "Onchain Wire", "url": "https://ailasukup997.github.io/"}, "isPartOf": {"@type": "Blog", "name": "Onchain Wire", "url": "https://ailasukup997.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ailasukup997.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://ailasukup997.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token", "item": "https://ailasukup997.github.io/articles/ow-tokens-arrived-wallet-zero.html"}]}]}</script>
 </head>
 <body class="t-wire">
 <header class="wire-head"><div class="wrap">
@@ -27,7 +34,7 @@
 <header class="post-head"><span class="kicker">Troubleshooting</span>
 <h1>Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token</h1>
 <p class="dek">The bridge says delivered. The address matches. The wallet token list shows nothing, or a balance of zero. In most cases the tokens are on-chain and the wallet simply has not…</p>
-<div class="meta"><span>By Onchain Wire Support Desk</span><span class="dot">·</span><span>2026-11-23</span><span class="dot">·</span><span>4 min read</span></div></header>
+<div class="meta"><span>By Onchain Wire Support Desk</span><span class="dot">·</span><span>2026-11-23</span><span class="dot">·</span><span>5 min read</span></div></header>
 <div class="post-body"><h1>Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token</h1>
 <p>The bridge says delivered. The address matches. The wallet token list shows nothing, or a balance of zero. In most cases the tokens are on-chain and the wallet simply has not been told to display them.</p>
 <p>A wallet does not discover every token automatically. It reads balances for tokens on its local list, and that list starts small. You need to verify the arrival on the explorer, then import the exact contract.</p>
@@ -47,7 +54,7 @@
 <li>Open the token transfers section for the transaction. Find the transfer whose recipient is your address. Record the token contract address and the amount.</li>
 <li>Open your address page and check token holdings. Some explorers hide zero-value spam or small balances behind a toggle.</li>
 <li>If a contract handled the transfer, check internal transactions too. A successful call can forward tokens without a direct transfer from the sender.</li>
-<li>Compare the contract address with the token you expected. A bridged token can have a different address from the native token on the source chain, even with the same symbol.</li>
+<li>Compare the contract address with the token you expected. A bridged token can have a different address from the native token on the source chain, even with the same symbol. That split is normal, and <a href="https://steffaniearanjoodu58.github.io/articles/wn-bridged-vs-native-tokens.html">Bridged vs Native Tokens — Why You End Up With Two Versions of the Same Coin</a> explains why both contracts exist and which one a route typically delivers.</li>
 </ol>
 <p>If the explorer shows the token at your address and the wallet does not, move to import. The chain state is already correct.</p>
 <h2>Import by contract address, not symbol</h2>
@@ -64,7 +71,7 @@
 cast call --rpc-url &lt;RPC_URL&gt; &lt;TOKEN_ADDRESS&gt; &quot;decimals()(uint8)&quot;
 cast call --rpc-url &lt;RPC_URL&gt; &lt;TOKEN_ADDRESS&gt; &quot;balanceOf(address)(uint256)&quot; &lt;YOUR_ADDRESS&gt;
 </code></pre>
-<p>If <code>balanceOf</code> returns a positive number, the tokens exist. If it returns zero, importing will only add a zero row.</p>
+<p>All three calls come from the <a href="https://ethereum.org/developers/docs/standards/tokens/erc-20/">ERC-20 token standard</a>; the wallet reads the same functions when you import a token. If <code>balanceOf</code> returns a positive number, the tokens exist. If it returns zero, importing will only add a zero row.</p>
 <p>A wrapped token is still a token. If the transfer delivered WETH, the wallet needs WETH imported before it shows a balance; native ETH will stay unchanged until you unwrap it.</p>
 <h2>Check the network, RPC, and account</h2>
 <p>A correct token imported on the wrong network still reads zero. Check the chain ID in wallet settings against the explorer's chain, then check the RPC endpoint. A lagging RPC can return an old block height, so the wallet sees the pre-transfer state.</p>
