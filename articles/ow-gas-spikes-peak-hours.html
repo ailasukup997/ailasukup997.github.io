@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Why Transfers Slow Down at Peak Hours — Gas Spikes Explained — Onchain Wire</title>
 <meta name="description" content="A transfer that confirmed in seconds an hour ago now sits pending. The network is not necessarily congested everywhere, and the bridge may be fine. Block space is limited…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://ailasukup997.github.io/articles/ow-gas-spikes-peak-hours.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Onchain Wire">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Why Transfers Slow Down at Peak Hours — Gas Spikes Explained — Onchain Wire">
 <meta property="og:description" content="A transfer that confirmed in seconds an hour ago now sits pending. The network is not necessarily congested everywhere, and the bridge may be fine. Block space is limited…">
 <meta property="og:url" content="https://ailasukup997.github.io/articles/ow-gas-spikes-peak-hours.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Why Transfers Slow Down at Peak Hours — Gas Spikes Explained — Onchain Wire">
+<meta name="twitter:description" content="A transfer that confirmed in seconds an hour ago now sits pending. The network is not necessarily congested everywhere, and the bridge may be fine. Block space is limited…">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='3'%20fill='%230b0f0c'%20stroke='%234ade80'%20stroke-width='1.5'/%3E%3Ctext%20x='16'%20y='21'%20font-size='11'%20font-family='Consolas,monospace'%20font-weight='700'%20text-anchor='middle'%20fill='%234ade80'%3EOW%3C/text%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="Onchain Wire" href="../feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-12-20T10:25:00+00:00">
+<meta property="article:section" content="Explainer">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://ailasukup997.github.io/articles/ow-gas-spikes-peak-hours.html#article", "headline": "Why Transfers Slow Down at Peak Hours — Gas Spikes Explained", "description": "A transfer that confirmed in seconds an hour ago now sits pending. The network is not necessarily congested everywhere, and the bridge may be fine. Block space is limited…", "datePublished": "2026-12-20T10:25:00+00:00", "dateModified": "2026-12-20T10:25:00+00:00", "inLanguage": "en", "articleSection": "Explainer", "url": "https://ailasukup997.github.io/articles/ow-gas-spikes-peak-hours.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ailasukup997.github.io/articles/ow-gas-spikes-peak-hours.html"}, "author": {"@type": "Organization", "name": "Onchain Wire Support Desk"}, "publisher": {"@type": "Organization", "name": "Onchain Wire", "url": "https://ailasukup997.github.io/"}, "isPartOf": {"@type": "Blog", "name": "Onchain Wire", "url": "https://ailasukup997.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ailasukup997.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://ailasukup997.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "Why Transfers Slow Down at Peak Hours — Gas Spikes Explained", "item": "https://ailasukup997.github.io/articles/ow-gas-spikes-peak-hours.html"}]}]}</script>
 </head>
 <body class="t-wire">
 <header class="wire-head"><div class="wrap">
@@ -27,14 +34,14 @@
 <header class="post-head"><span class="kicker">Explainer</span>
 <h1>Why Transfers Slow Down at Peak Hours — Gas Spikes Explained</h1>
 <p class="dek">A transfer that confirmed in seconds an hour ago now sits pending. The network is not necessarily congested everywhere, and the bridge may be fine. Block space is limited…</p>
-<div class="meta"><span>By Onchain Wire Support Desk</span><span class="dot">·</span><span>2026-12-20</span><span class="dot">·</span><span>4 min read</span></div></header>
+<div class="meta"><span>By Onchain Wire Support Desk</span><span class="dot">·</span><span>2026-12-20</span><span class="dot">·</span><span>5 min read</span></div></header>
 <div class="post-body"><h1>Why Transfers Slow Down at Peak Hours — Gas Spikes Explained</h1>
 <p>A transfer that confirmed in seconds an hour ago now sits pending. The network is not necessarily congested everywhere, and the bridge may be fine. Block space is limited, and at busy moments more transactions compete for the same slots. Fees rise until some senders wait.</p>
 <p>"Peak hours" are local to each chain and each app. There is no single global rush hour. A token launch, a market move, a popular mint, or a wave of bridge withdrawals can fill blocks on one network while another stays quiet. The useful question is not the time, but where your transaction sits in the queue and what it bids.</p>
 <p><em>Onchain Wire Support Desk</em></p>
 <h2>A slow transfer is waiting in a queue</h2>
 <p>Block producers choose which pending transactions to include. On fee-market chains, they favor transactions that pay more per unit of block space. When demand is low, a modest fee clears quickly. When demand rises, the cheapest transactions wait for later blocks.</p>
-<p>Three numbers matter on EIP-1559 style chains. The base fee is set by the protocol and moves up or down with block fullness. The priority fee is the tip you offer to be included sooner. Your maximum fee caps what you will pay. If the base fee climbs above your cap, your transaction cannot be included until the base fee falls or you replace the transaction with a higher cap.</p>
+<p>Three numbers matter on EIP-1559 style chains. The base fee is set by the protocol and moves up or down with block fullness, following the rules in <a href="https://eips.ethereum.org/EIPS/eip-1559">the EIP-1559 fee market specification</a>. The priority fee is the tip you offer to be included sooner. Your maximum fee caps what you will pay. If the base fee climbs above your cap, your transaction cannot be included until the base fee falls or you replace the transaction with a higher cap.</p>
 <p>Legacy chains use a single gas price. The auction is the same idea with fewer knobs.</p>
 <h2>What actually rises during a spike</h2>
 <p>Several different queues can slow one transfer.</p>
@@ -56,7 +63,7 @@
 <li>If the bridge is the slow part, check whether the source transaction has reached finality and whether the route reports a destination transaction. A pending source transaction can be replaced; a confirmed one cannot be sped up by gas on the destination.</li>
 </ol>
 <h2>Wait, replace, or reroute</h2>
-<p>Waiting is cheapest when the transfer is not urgent and your fee cap still looks viable. Base fees usually retreat after a burst. Watch the pending status rather than resending at a new nonce; a higher-nonce transaction cannot be included before the first on the same account.</p>
+<p>Waiting is cheapest when the transfer is not urgent and your fee cap still looks viable. Base fees usually retreat after a burst. <a href="https://ledgerlane-ehp.pages.dev/articles/ll-waiting-for-cheaper-gas.html">When Waiting for Cheaper Gas Actually Pays Off</a> weighs that patience against the cost of a delayed transfer. Watch the pending status rather than resending at a new nonce; a higher-nonce transaction cannot be included before the first on the same account.</p>
 <p>Replacing is for urgent transfers. Replace with the same nonce and a higher fee cap and tip. The original and replacement share one nonce, so only one can be included. A cancel is a replacement with a zero-value transfer to yourself. Do not replace once the explorer shows inclusion.</p>
 <p>Rerouting through another bridge or chain can help, but it creates a second transfer. Confirm the first route has not settled and can still be cancelled before starting a parallel path. Two successful transfers are harder to reverse than one slow one.</p>
 <h2>Keep a buffer for busy blocks</h2>
