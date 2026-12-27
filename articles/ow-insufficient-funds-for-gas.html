@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Insufficient Funds for Gas — Why a New Chain Rejects Your Transfer — Onchain Wire</title>
 <meta name="description" content="The token balance looks healthy. The transfer button still returns &quot;insufficient funds for gas.&quot; The token contract is fine. The wallet is short of the one asset the chain…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://ailasukup997.github.io/articles/ow-insufficient-funds-for-gas.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Onchain Wire">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Insufficient Funds for Gas — Why a New Chain Rejects Your Transfer — Onchain Wire">
 <meta property="og:description" content="The token balance looks healthy. The transfer button still returns &quot;insufficient funds for gas.&quot; The token contract is fine. The wallet is short of the one asset the chain…">
 <meta property="og:url" content="https://ailasukup997.github.io/articles/ow-insufficient-funds-for-gas.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Insufficient Funds for Gas — Why a New Chain Rejects Your Transfer — Onchain Wire">
+<meta name="twitter:description" content="The token balance looks healthy. The transfer button still returns &quot;insufficient funds for gas.&quot; The token contract is fine. The wallet is short of the one asset the chain…">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='3'%20fill='%230b0f0c'%20stroke='%234ade80'%20stroke-width='1.5'/%3E%3Ctext%20x='16'%20y='21'%20font-size='11'%20font-family='Consolas,monospace'%20font-weight='700'%20text-anchor='middle'%20fill='%234ade80'%3EOW%3C/text%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="Onchain Wire" href="../feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-11-14T11:05:00+00:00">
+<meta property="article:section" content="Troubleshooting">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://ailasukup997.github.io/articles/ow-insufficient-funds-for-gas.html#article", "headline": "Insufficient Funds for Gas — Why a New Chain Rejects Your Transfer", "description": "The token balance looks healthy. The transfer button still returns \"insufficient funds for gas.\" The token contract is fine. The wallet is short of the one asset the chain…", "datePublished": "2026-11-14T11:05:00+00:00", "dateModified": "2026-11-14T11:05:00+00:00", "inLanguage": "en", "articleSection": "Troubleshooting", "url": "https://ailasukup997.github.io/articles/ow-insufficient-funds-for-gas.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ailasukup997.github.io/articles/ow-insufficient-funds-for-gas.html"}, "author": {"@type": "Organization", "name": "Onchain Wire Support Desk"}, "publisher": {"@type": "Organization", "name": "Onchain Wire", "url": "https://ailasukup997.github.io/"}, "isPartOf": {"@type": "Blog", "name": "Onchain Wire", "url": "https://ailasukup997.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ailasukup997.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://ailasukup997.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "Insufficient Funds for Gas — Why a New Chain Rejects Your Transfer", "item": "https://ailasukup997.github.io/articles/ow-insufficient-funds-for-gas.html"}]}]}</script>
 </head>
 <body class="t-wire">
 <header class="wire-head"><div class="wrap">
@@ -27,13 +34,13 @@
 <header class="post-head"><span class="kicker">Troubleshooting</span>
 <h1>Insufficient Funds for Gas — Why a New Chain Rejects Your Transfer</h1>
 <p class="dek">The token balance looks healthy. The transfer button still returns &quot;insufficient funds for gas.&quot; The token contract is fine. The wallet is short of the one asset the chain…</p>
-<div class="meta"><span>By Onchain Wire Support Desk</span><span class="dot">·</span><span>2026-11-14</span><span class="dot">·</span><span>4 min read</span></div></header>
+<div class="meta"><span>By Onchain Wire Support Desk</span><span class="dot">·</span><span>2026-11-14</span><span class="dot">·</span><span>5 min read</span></div></header>
 <div class="post-body"><h1>Insufficient Funds for Gas — Why a New Chain Rejects Your Transfer</h1>
 <p>The token balance looks healthy. The transfer button still returns "insufficient funds for gas." The token contract is fine. The wallet is short of the one asset the chain uses to pay for execution.</p>
 <p>This is common on a chain you have just bridged to. Your tokens arrived; the native gas token did not. Find the right gas asset and get a small amount to the same address on the same network.</p>
 <p><em>Onchain Wire Support Desk</em></p>
 <h2>Gas is paid in the chain's native asset</h2>
-<p>Every EVM transaction carries a fee paid to the network. On Ethereum and the major EVM rollups that asset is ETH. On other EVM networks the native token has a different symbol, such as POL, BNB, or AVAX. The token you are moving does not pay its own transfer fee unless the chain is designed that way.</p>
+<p>Every EVM transaction carries a fee paid to the network. On Ethereum and the major EVM rollups that asset is ETH; <a href="https://ethereum.org/developers/docs/gas/">how Ethereum gas fees work</a> covers the base fee, priority fee, and gas limit. On other EVM networks the native token has a different symbol, such as POL, BNB, or AVAX. The token you are moving does not pay its own transfer fee unless the chain is designed that way.</p>
 <p>A wallet can show a large dollar value and still have zero spendable gas. Portfolio views combine tokens and chains; the fee check looks only at the native balance on the network sending the transaction.</p>
 <p>Common ways a new chain leaves you without gas:</p>
 <ul>
@@ -66,7 +73,7 @@
 <ol>
 <li>Copy the receiving address from the wallet while it is switched to the destination chain.</li>
 <li>Send the native gas token to that address on that chain. An exchange withdrawal needs the matching network selected. A withdrawal to the wrong network is a separate recovery problem.</li>
-<li>If the gas token is on another chain, bridge a small amount to the destination network. Check that the route delivers the native token, not only a wrapped representation.</li>
+<li>If the gas token is on another chain, bridge a small amount to the destination network. Check that the route delivers the native token, not only a wrapped representation. Budget for both ends of the trip: <a href="https://ledgerlane-ehp.pages.dev/articles/ll-real-cost-of-bridging.html">The Real Cost of Bridging — Source Gas, Destination Gas and Everything Between</a> lays out the source and destination fees before you commit.</li>
 <li>If the chain has a gas station or paymaster, confirm it covers the address and contract you are calling. Sponsorship is often limited to specific apps or methods.</li>
 <li>Wait until the explorer shows the gas balance credited. If the wallet still reads zero, refresh it or switch RPC.</li>
 <li>Retry the original transfer, keeping enough native token for any approval. An approval and a transfer both need gas.</li>
