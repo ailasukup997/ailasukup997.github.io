@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Explorer Says Success, Balance Unchanged — Wrapped ETH and Internal Transactions — Onchain Wire</title>
 <meta name="description" content="The receipt is green. The explorer says success. Your native ETH balance is exactly what it was before the transfer. That combination confuses a lot of people, and it usually…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://ailasukup997.github.io/articles/ow-explorer-success-balance-unchanged.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Onchain Wire">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Explorer Says Success, Balance Unchanged — Wrapped ETH and Internal Transactions — Onchain Wire">
 <meta property="og:description" content="The receipt is green. The explorer says success. Your native ETH balance is exactly what it was before the transfer. That combination confuses a lot of people, and it usually…">
 <meta property="og:url" content="https://ailasukup997.github.io/articles/ow-explorer-success-balance-unchanged.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Explorer Says Success, Balance Unchanged — Wrapped ETH and Internal Transactions — Onchain Wire">
+<meta name="twitter:description" content="The receipt is green. The explorer says success. Your native ETH balance is exactly what it was before the transfer. That combination confuses a lot of people, and it usually…">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='3'%20fill='%230b0f0c'%20stroke='%234ade80'%20stroke-width='1.5'/%3E%3Ctext%20x='16'%20y='21'%20font-size='11'%20font-family='Consolas,monospace'%20font-weight='700'%20text-anchor='middle'%20fill='%234ade80'%3EOW%3C/text%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="Onchain Wire" href="../feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-12-02T09:15:00+00:00">
+<meta property="article:section" content="Troubleshooting">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://ailasukup997.github.io/articles/ow-explorer-success-balance-unchanged.html#article", "headline": "Explorer Says Success, Balance Unchanged — Wrapped ETH and Internal Transactions", "description": "The receipt is green. The explorer says success. Your native ETH balance is exactly what it was before the transfer. That combination confuses a lot of people, and it usually…", "datePublished": "2026-12-02T09:15:00+00:00", "dateModified": "2026-12-02T09:15:00+00:00", "inLanguage": "en", "articleSection": "Troubleshooting", "url": "https://ailasukup997.github.io/articles/ow-explorer-success-balance-unchanged.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ailasukup997.github.io/articles/ow-explorer-success-balance-unchanged.html"}, "author": {"@type": "Organization", "name": "Onchain Wire Support Desk"}, "publisher": {"@type": "Organization", "name": "Onchain Wire", "url": "https://ailasukup997.github.io/"}, "isPartOf": {"@type": "Blog", "name": "Onchain Wire", "url": "https://ailasukup997.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ailasukup997.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://ailasukup997.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "Explorer Says Success, Balance Unchanged — Wrapped ETH and Internal Transactions", "item": "https://ailasukup997.github.io/articles/ow-explorer-success-balance-unchanged.html"}]}]}</script>
 </head>
 <body class="t-wire">
 <header class="wire-head"><div class="wrap">
@@ -27,7 +34,7 @@
 <header class="post-head"><span class="kicker">Troubleshooting</span>
 <h1>Explorer Says Success, Balance Unchanged — Wrapped ETH and Internal Transactions</h1>
 <p class="dek">The receipt is green. The explorer says success. Your native ETH balance is exactly what it was before the transfer. That combination confuses a lot of people, and it usually…</p>
-<div class="meta"><span>By Onchain Wire Support Desk</span><span class="dot">·</span><span>2026-12-02</span><span class="dot">·</span><span>4 min read</span></div></header>
+<div class="meta"><span>By Onchain Wire Support Desk</span><span class="dot">·</span><span>2026-12-02</span><span class="dot">·</span><span>5 min read</span></div></header>
 <div class="post-body"><h1>Explorer Says Success, Balance Unchanged — Wrapped ETH and Internal Transactions</h1>
 <p>The receipt is green. The explorer says success. Your native ETH balance is exactly what it was before the transfer. That combination confuses a lot of people, and it usually has one of two explanations: you received WETH instead of ETH, or the ETH reached you through an internal transaction that your wallet does not display.</p>
 <p>Success describes the top-level transaction. It does not promise that your native balance changed in the way you expected.</p>
@@ -37,7 +44,7 @@
 <p>If the transaction called a bridge, router, or smart contract, the ETH you expected may have moved inside that call. The top-level "Value" field can read zero while the contract still sent ETH onward. Or the contract may have minted WETH to your address, which leaves native ETH untouched.</p>
 <p>First, check whether the transaction is final or only pending. Then look at the asset that actually moved. The explorer page is a starting point, not a single number.</p>
 <h2>Rule out WETH first</h2>
-<p>WETH is wrapped ETH: an ERC-20 token backed one-to-one by native ETH held in a contract. Receiving WETH does not increase your native ETH balance. It increases your WETH token balance.</p>
+<p>WETH is wrapped ETH: an ERC-20 token backed one-to-one by native ETH held in a contract. It follows the <a href="https://eips.ethereum.org/EIPS/eip-20">ERC-20 token standard</a>, so wallets show it as a token row rather than as part of your native ETH balance. Receiving WETH does not increase your native ETH balance. It increases your WETH token balance.</p>
 <ol>
 <li>Open your address page on the destination explorer and look for a WETH row in token holdings.</li>
 <li>Open the token transfers tab for the transaction and check whether the recipient is your address and the token is WETH.</li>
@@ -53,7 +60,7 @@
 <li>If the row is present but reverted, the parent transaction may still be marked success if the calling contract caught the error. Your ETH may never have arrived.</li>
 <li>If no internal transfer exists and no WETH arrived, the contract call may have sent a different token or paid another address.</li>
 </ul>
-<p>Some wallets index internal transfers quickly; others only watch direct transfers and token logs. A wallet showing an unchanged balance does not overrule a successful internal transfer on the explorer.</p>
+<p>Some wallets index internal transfers quickly; others only watch direct transfers and token logs. Wallets and indexers either poll the chain on a schedule or wait for push events, and <a href="https://tokenroute.pages.dev/articles/tr-polling-vs-webhooks.html">Polling vs Webhooks — Tracking a Cross-Chain Transfer</a> explains how that choice changes how quickly a new balance appears. A wallet showing an unchanged balance does not overrule a successful internal transfer on the explorer.</p>
 <h2>Confirm the balance at the RPC level</h2>
 <p>Wallets cache data. Before treating the balance as missing, query the chain directly. The receipt, the token balance, and the native balance are separate calls.</p>
 <pre><code>cast receipt &lt;TX_HASH&gt; --rpc-url &lt;RPC_URL&gt;
